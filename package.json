@@ -1,0 +1,15 @@
+{
+  "name": "format-order",
+  "version": "0.1.0",
+  "description": "Lightweight JavaScript loader for FormatOrder (.fo) template files with comments and typed placeholders.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": ["template", "loader", "format-order", "fo"],
+  "license": "MIT"
+}

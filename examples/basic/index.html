@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormatOrder (.fo) Loader Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin: 0.5rem 0; }
+    pre { background: #1e1e1e; color: #d4d4d4; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>FormatOrder (.fo) Loader Demo</h1>
+  <input type="file" id="foInput" accept=".fo" />
+  <div id="inputs"></div>
+  <button id="runBtn" disabled>生成</button>
+  <pre id="output">ここに結果が表示されます</pre>
+
+  <script type="module">
+    import { FormatOrderLoader } from '../../src/index.js';
+
+    let currentFo = null;
+
+    document.getElementById('foInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      currentFo = await FormatOrderLoader.loadFromFile(file);
+      const inputsDiv = document.getElementById('inputs');
+      inputsDiv.innerHTML = '';
+
+      currentFo.fields.forEach(({ name, type }) => {
+        const label = document.createElement('label');
+        label.textContent = `${name} (${type}): `;
+        const input = document.createElement('input');
+        input.type = type === 'number' ? 'number' : type === 'boolean' ? 'checkbox' : 'text';
+        input.dataset.key = name;
+        input.dataset.type = type;
+        label.appendChild(input);
+        inputsDiv.appendChild(label);
+      });
+
+      document.getElementById('runBtn').disabled = false;
+    });
+
+    document.getElementById('runBtn').addEventListener('click', () => {
+      if (!currentFo) return;
+      const values = {};
+      document.querySelectorAll('#inputs input').forEach((input) => {
+        values[input.dataset.key] = input.dataset.type === 'boolean' ? input.checked : input.value;
+      });
+      document.getElementById('output').textContent = currentFo.format(values, { escapeStrings: true });
+    });
+  </script>
+</body>
+</html>

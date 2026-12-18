@@ -1,0 +1,6 @@
+// Python print output with repetition
+/*
+  Text: Message to print
+  Repeat: Number of times to repeat
+*/
+"print ("{Text:string}" * {Repeat:number})"

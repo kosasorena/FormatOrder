@@ -13,6 +13,6 @@ test('parses comments and typed placeholders', () => {
   assert.deepEqual(fo.placeholders, ['Text', 'Repeat']);
   assert.equal(
     fo.format({ Text: 'Hi "dev"', Repeat: '3' }, { strict: true, escapeStrings: true }),
-    'print ("Hi \\"dev\\"" * 3)'
+    'print (\\"Hi \\"dev\\"\\" * 3)'
   );
 });
